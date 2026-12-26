@@ -34,6 +34,7 @@ export default buildConfig({
         pool: {
           connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL,
         },
+        migrationDir: path.resolve(dirname, 'migrations'),
       })
     : sqliteAdapter({
         client: { url: process.env.DATABASE_URI || 'file:./realestate.db' },
