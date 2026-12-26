@@ -2,6 +2,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { buildConfig } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import sharp from 'sharp'
 
@@ -15,6 +16,9 @@ import { SiteSettings } from './globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Use PostgreSQL in production, SQLite in development
+const isProduction = process.env.NODE_ENV === 'production'
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -25,8 +29,14 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: sqliteAdapter({
-    client: { url: process.env.DATABASE_URI || 'file:./realestate.db' },
-  }),
+  db: isProduction
+    ? postgresAdapter({
+        pool: {
+          connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL,
+        },
+      })
+    : sqliteAdapter({
+        client: { url: process.env.DATABASE_URI || 'file:./realestate.db' },
+      }),
   sharp,
 })

@@ -131,7 +131,7 @@ export default async function PropertyPage({ params }: Props) {
             <div className="mb-8">
               <h2 className="text-3xl font-bold text-navy mb-2">{property.title}</h2>
               <p className="text-gray-600 italic mb-4">
-                {property.subtitle || "Where Nature's Serenity Meets Luxurious Rejuvenation"}
+                {property.address || [property.city, property.state].filter(Boolean).join(', ')}
               </p>
 
               {/* Price and Quick Facts */}
