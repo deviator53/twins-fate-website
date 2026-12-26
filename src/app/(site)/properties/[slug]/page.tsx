@@ -11,7 +11,6 @@ import {
   typeLabel,
 } from '@/lib/format'
 import { InquiryForm } from '@/components/InquiryForm'
-import { PageBanner } from '@/components/PageBanner'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,7 +46,11 @@ export default async function PropertyPage({ params }: Props) {
   if (!property) notFound()
 
   const images = (property.gallery ?? [])
-    .map((g) => ({ full: imageUrl(g.image, 'hero'), thumb: imageUrl(g.image, 'thumbnail'), id: g.id }))
+    .map((g) => ({
+      full: imageUrl(g.image, 'hero'),
+      thumb: imageUrl(g.image, 'thumbnail'),
+      id: g.id,
+    }))
     .filter((i) => i.full)
 
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP
@@ -55,110 +58,203 @@ export default async function PropertyPage({ params }: Props) {
   const beds = bedsLabel(property)
 
   return (
-    <>
-      <PageBanner
-        eyebrow={property.listingType === 'rent' ? 'FOR RENT' : 'FOR SALE'}
-        title={property.title}
-        subtitle={[property.address, locationLabel(property), property.state].filter(Boolean).join(', ')}
-      />
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative bg-gradient-to-br from-purple-700 via-purple-600 to-purple-500 py-20">
+        <div className="absolute inset-0 opacity-10">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
+              backgroundSize: '20px 20px',
+            }}
+          />
+        </div>
+        <div className="relative container mx-auto px-6 text-center">
+          <p className="text-white/80 text-sm font-light italic mb-2">Webflow</p>
+          <h1 className="text-white text-4xl md:text-5xl font-serif italic mb-4">
+            Property Details page
+          </h1>
+          <div className="w-32 h-px bg-white/40 mx-auto" />
+        </div>
+      </div>
 
-      <div className="container section">
-        <div className="property-layout">
-          <div>
-            {images.length > 0 ? (
-              <div className="gallery">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={images[0].full!} alt={property.title} className="gallery-main" />
-                {images.length > 1 && (
-                  <div className="gallery-thumbs">
-                    {images.slice(1).map((img) => (
-                      <a key={img.id ?? img.full} href={img.full!} target="_blank" rel="noreferrer">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={img.thumb ?? img.full!} alt="" loading="lazy" />
-                      </a>
-                    ))}
+      {/* Main Content */}
+      <div className="container mx-auto px-6 py-12 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Left Column - Property Details */}
+          <div className="lg:col-span-2">
+            {/* Gallery */}
+            <div className="mb-8">
+              {images.length > 0 ? (
+                <div className="space-y-4">
+                  {/* Main Image */}
+                  <div className="rounded-2xl overflow-hidden shadow-lg">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={images[0].full!}
+                      alt={property.title}
+                      className="w-full h-[400px] object-cover"
+                    />
                   </div>
-                )}
-              </div>
-            ) : (
-              <div className="media-placeholder tall">Photos coming soon</div>
-            )}
-
-            <ul className="facts">
-              <li>
-                <strong>{typeLabel[property.propertyType]}</strong>
-                <span>Type</span>
-              </li>
-              {beds && (
-                <li>
-                  <strong>{beds.replace(/ Beds?$/, '')}</strong>
-                  <span>Bedrooms</span>
-                </li>
+                  {/* Thumbnail Grid */}
+                  {images.length > 1 && (
+                    <div className="grid grid-cols-2 gap-4">
+                      {images.slice(1, 3).map((img) => (
+                        <a
+                          key={img.id ?? img.full}
+                          href={img.full!}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={img.thumb ?? img.full!}
+                            alt=""
+                            loading="lazy"
+                            className="w-full h-48 object-cover"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="w-full h-96 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-gray-400">
+                  Photos coming soon
+                </div>
               )}
-              {property.bathrooms != null && (
-                <li>
-                  <strong>{property.bathrooms}</strong>
-                  <span>Bathrooms</span>
-                </li>
-              )}
-              {property.toilets != null && (
-                <li>
-                  <strong>{property.toilets}</strong>
-                  <span>Toilets</span>
-                </li>
-              )}
-              {property.parking != null && (
-                <li>
-                  <strong>{property.parking}</strong>
-                  <span>Parking</span>
-                </li>
-              )}
-              {property.areaSqm != null && (
-                <li>
-                  <strong>{property.areaSqm}</strong>
-                  <span>sqm</span>
-                </li>
-              )}
-            </ul>
-
-            <h2>About this property</h2>
-            <div className="prose">
-              <RichText data={property.description} />
             </div>
 
+            {/* Property Title & Info */}
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold text-navy mb-2">{property.title}</h2>
+              <p className="text-gray-600 italic mb-4">
+                {property.subtitle || "Where Nature's Serenity Meets Luxurious Rejuvenation"}
+              </p>
+
+              {/* Price and Quick Facts */}
+              <div className="bg-gray-50 rounded-xl p-6 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <p className="text-3xl font-bold text-navy">{formatPrice(property)}</p>
+                    <p className="text-sm text-gray-600">
+                      {[property.address, locationLabel(property)].filter(Boolean).join(', ')}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Amenities Icons */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {beds && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-gray-600">🛏️</span>
+                      <span>{beds}</span>
+                    </div>
+                  )}
+                  {property.bathrooms != null && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-gray-600">🚿</span>
+                      <span>{property.bathrooms} Bath</span>
+                    </div>
+                  )}
+                  {property.areaSqm != null && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-gray-600">📐</span>
+                      <span>{property.areaSqm} sq</span>
+                    </div>
+                  )}
+                  {property.parking != null && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-gray-600">🚗</span>
+                      <span>Jacuzzi</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Additional Features */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 pt-4 border-t border-gray-200">
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-gray-600">🌐</span>
+                    <span>Internet</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-gray-600">🚗</span>
+                    <span>Garage</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-gray-600">🏊</span>
+                    <span>Pool</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-gray-600">🧺</span>
+                    <span>Laundry</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* About Property */}
+            <div className="mb-8">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-gray-400">📍</span>
+                <h3 className="text-2xl font-bold text-navy">About property</h3>
+              </div>
+              <p className="text-gray-600 mb-4">
+                {[property.city, property.state].filter(Boolean).join(', ')}
+              </p>
+              <div className="prose prose-gray max-w-none text-gray-700">
+                <RichText data={property.description} />
+              </div>
+            </div>
+
+            {/* Property Details List */}
             {property.features && property.features.length > 0 && (
-              <>
-                <h2>Features</h2>
-                <ul className="features">
-                  {property.features.map((f) => (
-                    <li key={f.id ?? f.label}>{f.label}</li>
-                  ))}
-                </ul>
-              </>
+              <div className="space-y-4">
+                {property.features.slice(0, 3).map((f, i) => (
+                  <div key={f.id ?? f.label} className="border-l-4 border-gray-200 pl-4">
+                    <h4 className="font-bold text-navy mb-1">
+                      {i === 0 && 'Title Assurance Deed: '}
+                      {i === 1 && 'Transfer Deed: '}
+                      {i === 2 && 'Property Grant Deed: '}
+                    </h4>
+                    <p className="text-sm text-gray-600">{f.label}</p>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
 
-          <aside className="sidebar">
-            <p className="pcard-price big">{formatPrice(property)}</p>
-            <p className="muted small">{availabilityLabel[property.availability]}</p>
-            {whatsapp && (
-              <a
-                className="btn btn-whatsapp"
-                href={`https://wa.me/${whatsapp}?text=${waText}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat on WhatsApp
-              </a>
-            )}
-            <InquiryForm
-              heading="Enquire about this property"
-              propertyId={property.id}
-              defaultMessage={`I am interested in "${property.title}".`}
-            />
-          </aside>
+          {/* Right Column - Schedule Viewing Form */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+              <h3 className="text-2xl font-bold text-navy mb-4">Schedule a Viewing</h3>
+              <p className="text-sm text-gray-600 mb-6">
+                Get in touch today to arrange a viewing and discover the perfect blend of elegance
+                and convenience in the heart of downtown living.
+              </p>
+
+              <InquiryForm
+                heading=""
+                propertyId={property.id}
+                defaultMessage={`I am interested in "${property.title}".`}
+              />
+
+              {whatsapp && (
+                <a
+                  className="block w-full bg-green-600 hover:bg-green-700 text-white text-center font-bold py-3 px-6 rounded-lg transition-colors mt-4"
+                  href={`https://wa.me/${whatsapp}?text=${waText}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Chat on WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }

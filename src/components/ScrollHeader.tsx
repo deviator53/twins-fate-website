@@ -8,9 +8,11 @@ export function ScrollHeader() {
       const header = document.querySelector('.site-header')
       if (header) {
         if (window.scrollY > 50) {
-          header.classList.add('scrolled')
+          header.classList.add('bg-white/85', 'backdrop-blur-md', 'py-4', 'shadow-lg')
+          header.classList.remove('py-10')
         } else {
-          header.classList.remove('scrolled')
+          header.classList.remove('bg-white/85', 'backdrop-blur-md', 'py-4', 'shadow-lg')
+          header.classList.add('py-10')
         }
       }
     }

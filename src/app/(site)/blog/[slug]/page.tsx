@@ -47,21 +47,31 @@ export default async function PostPage({ params }: Props) {
       <PageBanner
         eyebrow={post.category ? categoryLabel[post.category].toUpperCase() : 'BLOG'}
         title={post.title}
-        subtitle={[formatDate(post.publishedAt), author ? `By ${author}` : null].filter(Boolean).join(' · ')}
+        subtitle={[formatDate(post.publishedAt), author ? `By ${author}` : null]
+          .filter(Boolean)
+          .join(' · ')}
       />
-      <article className="container narrow section">
+      <article className="container mx-auto px-6 py-14 max-w-3xl">
         {hero && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={hero} alt={post.title} className="post-hero" />
+          <img
+            src={hero}
+            alt={post.title}
+            className="w-full aspect-video object-cover rounded-card mb-8 shadow-lg"
+          />
         )}
-        <div className="prose">
+        <div className="prose prose-lg max-w-none">
           <RichText data={post.content} />
         </div>
-        <p style={{ marginTop: '2rem' }}>
-          <Link href="/blog" className="link-arrow">
-            ← All articles
+        <div className="mt-12 pt-8 border-t border-gray-200">
+          <Link
+            href="/blog"
+            className="text-blue font-semibold hover:underline inline-flex items-center gap-2"
+          >
+            <span>←</span>
+            <span>All articles</span>
           </Link>
-        </p>
+        </div>
       </article>
     </>
   )

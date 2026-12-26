@@ -3,6 +3,7 @@ import React from 'react'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { ScrollHeader } from '@/components/ScrollHeader'
 import { SITE_NAME, SITE_URL } from '@/lib/format'
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <ScrollHeader />
         <Header />
         <main>{children}</main>
         <Footer />

@@ -22,13 +22,17 @@ export function HeroCarousel() {
   }, [])
 
   return (
-    <div className="hero-carousel">
+    <div className="absolute inset-0 md:inset-y-0 md:left-[42%] md:right-0">
       {HERO_IMAGES.map((image, index) => (
         <div
           key={image}
-          className={`hero-photo ${index === currentIndex ? 'active' : ''}`}
+          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+            index === currentIndex ? 'opacity-100' : 'opacity-0'
+          }`}
           style={{ backgroundImage: `url(${image})` }}
-        />
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-[#5ccbf8] to-transparent md:to-60%" />
+        </div>
       ))}
     </div>
   )
