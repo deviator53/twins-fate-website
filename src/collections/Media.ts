@@ -13,22 +13,9 @@ export const Media: CollectionConfig = {
       { name: 'hero', width: 1600, height: undefined },
     ],
     adminThumbnail: 'thumbnail',
-    // In production, files should be stored using Vercel Blob
-    // In development, use local filesystem
+    // Production files go to Vercel Blob (see vercelBlobStorage in payload.config.ts).
+    // In development they are saved to the local public/media folder.
     staticDir: isProduction ? undefined : 'public/media',
   },
-  fields: [
-    { name: 'alt', type: 'text', required: true },
-    ...(isProduction
-      ? [
-          {
-            name: 'blobUrl',
-            type: 'text' as const,
-            admin: {
-              readOnly: true,
-            },
-          },
-        ]
-      : []),
-  ],
+  fields: [{ name: 'alt', type: 'text', required: true }],
 }
